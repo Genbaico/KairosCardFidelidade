@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#480d13" />
+    <title>Entrar | Kairós Restaurante</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/public.css" />
+  </head>
+  <body class="public-page login-page">
+    <header class="public-header">
+      <a class="public-logo" href="index.html"
+        ><span class="logo-symbol">⚒</span
+        ><span>Kairós<small>RESTAURANTE</small></span></a
+      >
+      <nav><a href="index.html">← Voltar ao início</a></nav>
+    </header>
+    <main class="login-layout">
+      <section class="login-aside">
+        <div class="login-aside-inner">
+          <p class="eyebrow">SEU MOMENTO COMEÇA AQUI</p>
+          <h1>Bom ter você <em>de volta.</em></h1>
+          <p>
+            Cada visita é uma nova história. Entre na sua conta para acompanhar
+            seus momentos e recompensas.
+          </p>
+          <div class="login-decoration">
+            <span>✦</span><strong>Kairós</strong
+            ><small>COMER BEM É VIVER O AGORA.</small>
+          </div>
+        </div>
+      </section>
+      <section class="login-form-area">
+        <div class="login-box">
+          <div class="login-emblem">⚒</div>
+          <p class="eyebrow">ÁREA DO CLIENTE</p>
+          <h2>Entre na sua conta</h2>
+          <p class="login-intro">
+            Acesse seu cartão de fidelidade e acompanhe suas recompensas.
+          </p>
+          <form id="login-form">
+            <label for="email">E-mail</label
+            ><input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="seuemail@exemplo.com"
+              required
+            />
+            <div class="password-label">
+              <label for="password">Senha</label>
+            </div>
+            <div class="password-field">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Digite sua senha"
+                required
+                minlength="1"
+              /><button
+                id="toggle-password"
+                type="button"
+                aria-label="Mostrar senha"
+              >
+                Mostrar
+              </button>
+            </div>
+            <button class="pill pill-primary login-submit" type="submit">
+              Entrar no meu cartão <span>→</span>
+            </button>
+            <p
+              class="login-notice"
+              id="login-notice"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+          <div class="login-divider"><span>ACESSO DEMONSTRATIVO</span></div>
+          <p class="login-help">
+            Esta versão é uma demonstração visual. Ainda não há autenticação
+            real ou cadastro conectado a um servidor.
+          </p>
+          <a class="demo-link" href="dashboardCliente.html"
+            >Visualizar dashboard de demonstração ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <script src="js/login.js" defer></script>
+  </body>
+</html>

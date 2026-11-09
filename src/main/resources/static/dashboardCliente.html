@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#480d13" />
+    <title>Meu cartão | Kairós Restaurante</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="index.html" aria-label="Kairós Restaurante"
+        ><span>⚒</span><strong>Kairós</strong><small>— RESTAURANTE —</small></a
+      >
+      <nav>
+        <a class="active" href="#inicio" aria-current="page"><i>⌂</i>Início</a>
+        <a href="#cartao"><i>▤</i>Meu cartão</a>
+        <a href="#recompensa"><i>♧</i>Recompensas</a>
+        <a href="#historico"><i>◷</i>Histórico</a>
+      </nav>
+      <footer>
+        <b>⚒</b>
+        <p>Comer bem é<br />viver o agora.</p>
+      </footer>
+    </aside>
+    <main id="inicio">
+      <header class="welcome">
+        <p>SEU MOMENTO COMEÇOU</p>
+        <h1>Olá, Rafael <span>👋</span></h1>
+        <h2>Seu momento de comer bem chegou</h2>
+        <time id="date"></time>
+      </header>
+      <section class="top" aria-label="Cartão e código do cliente">
+        <article class="loyalty" id="cartao">
+          <header>
+            <p>UMA VISITA, MAIS UM SABOR</p>
+            <h2>Cartão Kairós</h2>
+            <div class="level">♛<br /><small>Nível</small><b>Sabor</b></div>
+          </header>
+          <p class="counter">
+            <strong id="visits">7</strong> de 10
+            <small>momentos deliciosos</small>
+          </p>
+          <ol class="stamps" aria-label="Progresso das visitas"></ol>
+          <footer>
+            <p>
+              ♧
+              <span id="remaining"
+                >Faltam <b>3 visitas</b> para ganhar um almoço grátis</span
+              >
+            </p>
+            <button id="stamp" type="button">♙ Carimbar visita</button>
+          </footer>
+        </article>
+        <article class="qr-card">
+          <header>
+            <p>SEU PASSE PARA COMER BEM</p>
+            <h2>Apresente no caixa</h2>
+          </header>
+          <button
+            class="qr-button"
+            id="qr-button"
+            type="button"
+            aria-label="Ampliar código demonstrativo"
+          >
+            <svg
+              id="qr"
+              viewBox="0 0 29 29"
+              aria-label="Código ilustrativo"
+            ></svg>
+          </button>
+          <p class="code">CLIENTE <b>KR-0007</b></p>
+          <footer>⚒<small>Um bom momento começa aqui.</small></footer>
+        </article>
+      </section>
+      <section class="bottom" aria-label="Recompensas e histórico">
+        <article class="reward" id="recompensa">
+          <header>
+            <p>QUASE NA HORA DE CELEBRAR</p>
+            <h2>Próxima recompensa</h2>
+          </header>
+          <section>
+            <b>♧</b>
+            <div>
+              <h3>Almoço grátis</h3>
+              <p>Buffet completo para você aproveitar do seu jeito.</p>
+            </div>
+          </section>
+          <footer>
+            <p id="reward-text">Faltam <b>3 visitas</b></p>
+            <progress id="progress" value="7" max="10">7 de 10</progress
+            ><span
+              ><small>Cada visita, um passo mais perto.</small
+              ><b id="progress-text">7/10</b></span
+            ><button class="link" id="how" type="button">
+              Como funciona ↗
+            </button>
+          </footer>
+        </article>
+        <article class="history" id="historico">
+          <header>
+            <p>SEUS MOMENTOS POR AQUI</p>
+            <h2>Histórico recente</h2>
+          </header>
+          <ol id="history-list"></ol>
+          <footer>
+            <button class="link" id="more" type="button">
+              Ver todo histórico →
+            </button>
+          </footer>
+        </article>
+      </section>
+      <footer class="page-footer">
+        Kairós Restaurante <span>•</span> Aproveite cada momento.
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <button class="close" aria-label="Fechar" type="button">×</button>
+      <p>KAIRÓS RESTAURANTE</p>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-content"></div>
+      <button class="confirm" id="confirm" type="button">Entendi</button>
+    </dialog>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
