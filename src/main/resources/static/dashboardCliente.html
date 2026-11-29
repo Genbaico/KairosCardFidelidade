@@ -6,6 +6,8 @@
     <meta name="theme-color" content="#480d13" />
     <title>Meu cartão | Kairós Restaurante</title>
     <link rel="stylesheet" href="css/styles.css" />
+    <!-- Biblioteca que transforma texto em QR Code (tem que vir antes do script.js) -->
+    <script src="js/qrcode.js" defer></script>
     <script src="js/script.js" defer></script>
   </head>
   <body>
@@ -18,6 +20,7 @@
         <a href="#cartao"><i>▤</i>Meu cartão</a>
         <a href="#recompensa"><i>♧</i>Recompensas</a>
         <a href="#historico"><i>◷</i>Histórico</a>
+        <a href="#" id="sair"><i>⎋</i>Sair</a>
       </nav>
       <footer>
         <b>⚒</b>
@@ -27,7 +30,7 @@
     <main id="inicio">
       <header class="welcome">
         <p>SEU MOMENTO COMEÇOU</p>
-        <h1>Olá, Rafael <span>👋</span></h1>
+        <h1>Olá, <strong id="nome-cliente">...</strong> <span>👋</span></h1>
         <h2>Seu momento de comer bem chegou</h2>
         <time id="date"></time>
       </header>
@@ -36,21 +39,19 @@
           <header>
             <p>UMA VISITA, MAIS UM SABOR</p>
             <h2>Cartão Kairós</h2>
-            <div class="level">♛<br /><small>Nível</small><b>Sabor</b></div>
+            <div class="level">♛<br /><small>Nível</small><b id="nivel-nome">...</b></div>
           </header>
           <p class="counter">
-            <strong id="visits">7</strong> de 10
+            <strong id="visits">0</strong> de 10
             <small>momentos deliciosos</small>
           </p>
           <ol class="stamps" aria-label="Progresso das visitas"></ol>
           <footer>
             <p>
               ♧
-              <span id="remaining"
-                >Faltam <b>3 visitas</b> para ganhar um almoço grátis</span
-              >
+              <span id="remaining">Carregando...</span>
             </p>
-            <button id="stamp" type="button">♙ Carimbar visita</button>
+            <button id="stamp" type="button">▣ Mostrar meu QR</button>
           </footer>
         </article>
         <article class="qr-card">
@@ -62,15 +63,12 @@
             class="qr-button"
             id="qr-button"
             type="button"
-            aria-label="Ampliar código demonstrativo"
+            aria-label="Ampliar QR Code"
           >
-            <svg
-              id="qr"
-              viewBox="0 0 29 29"
-              aria-label="Código ilustrativo"
-            ></svg>
+            <svg id="qr" viewBox="0 0 29 29" aria-label="QR Code do cliente"></svg>
           </button>
-          <p class="code">CLIENTE <b>KR-0007</b></p>
+          <p class="code">CLIENTE <b id="cod-cliente">...</b></p>
+          <p class="code">NOVO CÓDIGO EM <b id="qr-timer">--</b></p>
           <footer>⚒<small>Um bom momento começa aqui.</small></footer>
         </article>
       </section>
@@ -88,11 +86,11 @@
             </div>
           </section>
           <footer>
-            <p id="reward-text">Faltam <b>3 visitas</b></p>
-            <progress id="progress" value="7" max="10">7 de 10</progress
+            <p id="reward-text">Carregando...</p>
+            <progress id="progress" value="0" max="10">0 de 10</progress
             ><span
               ><small>Cada visita, um passo mais perto.</small
-              ><b id="progress-text">7/10</b></span
+              ><b id="progress-text">0/10</b></span
             ><button class="link" id="how" type="button">
               Como funciona ↗
             </button>
