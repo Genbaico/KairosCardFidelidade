@@ -18,6 +18,8 @@
       >
       <nav>
         <a class="active" href="#leitor" aria-current="page"><i>⌖</i>Leitor</a>
+        <a href="#resumo"><i>▤</i>Resumo</a>
+        <a href="#atendimentos"><i>◷</i>Atendimentos</a>
         <a href="#" id="sair"><i>⎋</i>Sair</a>
       </nav>
       <footer>
@@ -69,6 +71,28 @@
           <ol class="stamps" aria-label="Cartão do cliente"></ol>
           <footer>
             <p>♧ <span id="res-mensagem">Nenhum carimbo nesta sessão.</span></p>
+          </footer>
+        </article>
+      </section>
+
+      <!-- RESUMO GERENCIAL -->
+      <section class="resumo" id="resumo" aria-label="Resumo do restaurante">
+        <article><small>CLIENTES</small><strong id="r-clientes">–</strong></article>
+        <article><small>VISITAS HOJE</small><strong id="r-hoje">–</strong></article>
+        <article><small>VISITAS NO TOTAL</small><strong id="r-total">–</strong></article>
+        <article><small>CARTÕES COMPLETOS</small><strong id="r-cartoes">–</strong></article>
+      </section>
+
+      <!-- AUDITORIA -->
+      <section class="bottom bottom-admin" aria-label="Últimos atendimentos">
+        <article class="history" id="atendimentos">
+          <header>
+            <p>AUDITORIA</p>
+            <h2>Últimos atendimentos</h2>
+          </header>
+          <ol id="lista-atendimentos"></ol>
+          <footer>
+            <button class="link" id="atualizar" type="button">Atualizar ↻</button>
           </footer>
         </article>
       </section>

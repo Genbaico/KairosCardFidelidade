@@ -97,3 +97,47 @@
 .toast.erro {
     background: #8a1f2b
 }
+
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 24px
+}
+
+.resumo article {
+    background: #fffdf7;
+    border: 1px solid #fff;
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 6px 20px #76501b12
+}
+
+.resumo small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #a58659
+}
+
+.resumo strong {
+    display: block;
+    margin-top: 8px;
+    font: 600 38px var(--serif);
+    color: var(--wine)
+}
+
+.bottom-admin {
+    grid-template-columns: 1fr
+}
+
+@media(max-width:760px) {
+    .admin .top {
+        grid-template-columns: 1fr
+    }
+
+    .resumo {
+        grid-template-columns: repeat(2, 1fr)
+    }
+}

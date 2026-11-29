@@ -3,7 +3,8 @@
 const $ = s => document.querySelector(s);
 
 const CARIMBOS_POR_CARTAO = 10;
-const PAUSA_APOS_LEITURA_MS = 3000; 
+const PAUSA_APOS_LEITURA_MS = 3000;     
+const INTERVALO_RESUMO_MS = 30000;      
 
 const video = $('#camera');
 const canvas = document.createElement('canvas'); 
@@ -25,7 +26,7 @@ async function ligarCamera() {
 
   try {
     stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: 'environment' },
+      video: { facingMode: 'environment' }, 
       audio: false
     });
     video.srcObject = stream;
@@ -77,7 +78,7 @@ function lerQuadro() {
   requestAnimationFrame(lerQuadro);
 }
 
-// ================= API =================
+// ================= API: CARIMBO =================
 
 async function carimbar(token) {
   processando = true;
@@ -89,6 +90,7 @@ async function carimbar(token) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token: token.trim() })
     });
+
     if (resposta.status === 401 || resposta.status === 403) {
       window.location.href = 'login.html';
       return;
@@ -98,6 +100,7 @@ async function carimbar(token) {
 
     if (resposta.ok) {
       mostrarSucesso(dados);
+      carregarResumo().catch(() => { }); 
     } else {
       mostrarErro(dados.message || `Erro ${resposta.status}`);
     }
@@ -108,6 +111,60 @@ async function carimbar(token) {
     pausaAte = Date.now() + PAUSA_APOS_LEITURA_MS;
     if (lendo) status('Aponte para o próximo QR');
   }
+}
+
+// ================= API: RESUMO GERENCIAL =================
+
+async function carregarResumo() {
+  const resposta = await fetch('/api/admin/resumo');
+
+  if (resposta.status === 401 || resposta.status === 403) {
+    window.location.href = 'login.html';
+    return;
+  }
+  if (!resposta.ok) throw new Error(`Erro ${resposta.status}`);
+
+  const resumo = await resposta.json();
+
+  $('#r-clientes').textContent = resumo.totalClientes;
+  $('#r-hoje').textContent = resumo.visitasHoje;
+  $('#r-total').textContent = resumo.totalVisitas;
+  $('#r-cartoes').textContent = resumo.cartoesCompletos;
+
+  renderAtendimentos(resumo.ultimasVisitas);
+}
+
+function renderAtendimentos(visitas) {
+  const lista = $('#lista-atendimentos');
+
+  if (visitas.length === 0) {
+    const li = document.createElement('li');
+    li.innerHTML = '<b>☆</b><p>Nenhum atendimento ainda<time>Os carimbos aparecem aqui</time></p><strong></strong>';
+    lista.replaceChildren(li);
+    return;
+  }
+
+  const formatar = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+
+  lista.replaceChildren(...visitas.map(v => {
+    const li = document.createElement('li');
+
+    const icone = document.createElement('b');
+    icone.textContent = '✓';
+
+    const texto = document.createElement('p');
+    texto.textContent = `${v.nomeCliente} · ${v.codCliente}`;
+    const quando = document.createElement('time');
+    quando.dateTime = v.data;
+    quando.textContent = `${formatar.format(new Date(v.data))} · por ${v.adminEmail}`;
+    texto.append(quando);
+
+    const selo = document.createElement('strong');
+    selo.textContent = '+1 carimbo';
+
+    li.append(icone, texto, selo);
+    return li;
+  }));
 }
 
 // ================= RESULTADO NA TELA =================
@@ -183,6 +240,12 @@ $('#form-manual').addEventListener('submit', evento => {
   campo.value = '';
 });
 
+$('#atualizar').addEventListener('click', () => {
+  carregarResumo()
+    .then(() => toast('Resumo atualizado'))
+    .catch(() => toast('Não foi possível atualizar o resumo', true));
+});
+
 $('#sair').addEventListener('click', async evento => {
   evento.preventDefault();
   desligarCamera();
@@ -190,9 +253,19 @@ $('#sair').addEventListener('click', async evento => {
   window.location.href = 'login.html';
 });
 
+document.querySelectorAll('nav a:not(#sair)').forEach(link => link.addEventListener('click', () => {
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  link.classList.add('active');
+}));
+
 window.addEventListener('pagehide', desligarCamera);
+
+// ================= INÍCIO =================
 
 $('#date').textContent = new Intl.DateTimeFormat('pt-BR',
   { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
 
 renderCarimbos(0);
+
+carregarResumo().catch(() => toast('Não foi possível carregar o resumo', true));
+setInterval(() => carregarResumo().catch(() => { }), INTERVALO_RESUMO_MS);
