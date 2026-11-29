@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#480d13" />
+    <title>Caixa | Kairós Restaurante</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <!-- Biblioteca que lê QR Code a partir de uma imagem (tem que vir antes do admin.js) -->
+    <script src="js/jsQR.js" defer></script>
+    <script src="js/admin.js" defer></script>
+  </head>
+  <body class="admin">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="index.html" aria-label="Kairós Restaurante"
+        ><span>⚒</span><strong>Kairós</strong><small>— CAIXA —</small></a
+      >
+      <nav>
+        <a class="active" href="#leitor" aria-current="page"><i>⌖</i>Leitor</a>
+        <a href="#" id="sair"><i>⎋</i>Sair</a>
+      </nav>
+      <footer>
+        <b>⚒</b>
+        <p>Comer bem é<br />viver o agora.</p>
+      </footer>
+    </aside>
+    <main>
+      <header class="welcome">
+        <p>PAINEL DO CAIXA</p>
+        <h1>Leitor de cartões</h1>
+        <h2>Escaneie o QR do cliente para registrar a visita</h2>
+        <time id="date"></time>
+      </header>
+
+      <section class="top" aria-label="Leitor e resultado">
+        <!-- LEITOR -->
+        <article class="qr-card" id="leitor">
+          <header>
+            <p>CÂMERA</p>
+            <h2>Escanear QR</h2>
+          </header>
+          <div class="camera-box">
+            <video id="camera" playsinline muted></video>
+          </div>
+          <p class="code" id="camera-status">Câmera desligada</p>
+          <button class="confirm" id="btn-camera" type="button">Ligar câmera</button>
+
+          <!-- Plano B: digitar/colar o código (sem câmera ou para testes) -->
+          <form class="manual" id="form-manual">
+            <label for="token-manual">OU COLE O CÓDIGO</label>
+            <div>
+              <input id="token-manual" type="text" autocomplete="off" placeholder="Código do QR" />
+              <button type="submit">Carimbar</button>
+            </div>
+          </form>
+        </article>
+
+        <!-- RESULTADO -->
+        <article class="loyalty" id="resultado" aria-live="polite">
+          <header>
+            <p>ÚLTIMO ATENDIMENTO</p>
+            <h2>Resultado</h2>
+          </header>
+          <p class="counter">
+            <strong id="res-carimbos">–</strong> de 10
+            <small id="res-nome">Aguardando leitura</small>
+          </p>
+          <ol class="stamps" aria-label="Cartão do cliente"></ol>
+          <footer>
+            <p>♧ <span id="res-mensagem">Nenhum carimbo nesta sessão.</span></p>
+          </footer>
+        </article>
+      </section>
+
+      <footer class="page-footer">
+        Kairós Restaurante <span>•</span> Aproveite cada momento.
+      </footer>
+    </main>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
