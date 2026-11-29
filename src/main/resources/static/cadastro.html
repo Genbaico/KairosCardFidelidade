@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#480d13" />
+    <title>Criar conta | Kairós Restaurante</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/public.css" />
+  </head>
+  <body class="public-page login-page">
+    <header class="public-header">
+      <a class="public-logo" href="index.html"
+        ><span class="logo-symbol">⚒</span
+        ><span>Kairós<small>RESTAURANTE</small></span></a
+      >
+      <nav><a href="index.html">← Voltar ao início</a></nav>
+    </header>
+    <main class="login-layout">
+      <section class="login-aside">
+        <div class="login-aside-inner">
+          <p class="eyebrow">CADA VISITA CONTA</p>
+          <h1>Seu cartão, <em>sempre com você.</em></h1>
+          <p>
+            Crie sua conta em menos de um minuto. A cada visita, um carimbo.
+            Com 10, o almoço é por nossa conta.
+          </p>
+          <div class="login-decoration">
+            <span>✦</span><strong>Kairós</strong
+            ><small>COMER BEM É VIVER O AGORA.</small>
+          </div>
+        </div>
+      </section>
+      <section class="login-form-area">
+        <div class="login-box">
+          <div class="login-emblem">⚒</div>
+          <p class="eyebrow">NOVO CLIENTE</p>
+          <h2>Crie sua conta</h2>
+          <p class="login-intro">
+            Preencha seus dados para ganhar seu cartão fidelidade digital.
+          </p>
+          <form id="cadastro-form" novalidate>
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" type="text" autocomplete="name"
+              placeholder="Como devemos te chamar?" maxlength="100" required />
+
+            <div class="password-label"><label for="cpf">CPF</label></div>
+            <input id="cpf" name="cpf" type="text" inputmode="numeric"
+              autocomplete="off" placeholder="000.000.000-00" maxlength="14" required />
+
+            <div class="password-label"><label for="email">E-mail</label></div>
+            <input id="email" name="email" type="email" autocomplete="email"
+              placeholder="seuemail@exemplo.com" maxlength="150" required />
+
+            <div class="password-label"><label for="senha">Senha</label></div>
+            <div class="password-field">
+              <input id="senha" name="senha" type="password" autocomplete="new-password"
+                placeholder="Mínimo de 6 caracteres" minlength="6" maxlength="72" required
+              /><button id="toggle-password" type="button" aria-label="Mostrar senha">
+                Mostrar
+              </button>
+            </div>
+
+            <div class="password-label"><label for="confirmar">Confirme a senha</label></div>
+            <input id="confirmar" name="confirmar" type="password" autocomplete="new-password"
+              placeholder="Digite a senha de novo" required />
+
+            <button class="pill pill-primary login-submit" type="submit">
+              Criar meu cartão <span>→</span>
+            </button>
+            <p class="login-notice" id="cadastro-notice" role="status" aria-live="polite"></p>
+          </form>
+          <div class="login-divider"><span>JÁ TEM CONTA?</span></div>
+          <a class="demo-link" href="login.html">Entrar no meu cartão ↗</a>
+        </div>
+      </section>
+    </main>
+    <script src="js/cadastro.js" defer></script>
+  </body>
+</html>
