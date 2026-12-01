@@ -42,7 +42,7 @@ public class ClienteController {
 		return clienteService.buscarEmail(auth.getName());
 	}
 	
-	@PostMapping("/clientes/me/historico")
+	@GetMapping("/clientes/me/historico")
 	public List<VisitaDTOResponse> historico(Authentication auth){
 		return clienteService.historico(auth.getName());
 	}

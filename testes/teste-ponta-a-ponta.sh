@@ -11,6 +11,7 @@
 #    DB_NAME / DB_USER / DB_PASS     ativam as checagens no MySQL
 #    DB_HOST=localhost
 #    LENTO=1                         inclui o teste de QR expirado (espera 61s)
+#    COL_CARTOES=cartoes_completos   nome da coluna de cartões completos, se for outro
 #
 #  Exemplo completo:
 #    DB_NAME=kairos DB_USER=root DB_PASS=minhasenha LENTO=1 ./testes/teste-ponta-a-ponta.sh
@@ -30,6 +31,7 @@ DB_NAME="${DB_NAME:-}"
 DB_USER="${DB_USER:-}"
 DB_PASS="${DB_PASS:-}"
 LENTO="${LENTO:-0}"
+COL_CARTOES="${COL_CARTOES:-cartao_completo}"   # nome da coluna de cartões completos na tabela cliente
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -249,9 +251,9 @@ if [ "$TEM_BANCO" == "1" ]; then
   checar "CPF guardado só com números" "$CPF" \
     "$(sql "SELECT cpf FROM cliente WHERE email='$EMAIL'")"
   checar "primeiro token está marcado como usado" "1" \
-    "$(sql "SELECT usado FROM token_qr WHERE token='$TOKEN1'")"
+    "$(sql "SELECT usado+0 FROM token_qr WHERE token='$TOKEN1'")"
   checar "segundo token (recusado) continua NÃO usado" "0" \
-    "$(sql "SELECT usado FROM token_qr WHERE token='$TOKEN2'")"
+    "$(sql "SELECT usado+0 FROM token_qr WHERE token='$TOKEN2'")"
   checar "visita gravada com o admin que carimbou" "$ADMIN_EMAIL" \
     "$(sql "SELECT a.email FROM visita v JOIN admin a ON a.id=v.admin_id
             JOIN cliente c ON c.id=v.cliente_id WHERE c.email='$EMAIL' LIMIT 1")"
@@ -275,8 +277,8 @@ if [ "$TEM_BANCO" == "1" ]; then
   checar "completouCartao = true" "True" "$(campo "d['completouCartao']")"
   checar "carimbos voltam para 0" "0" "$(campo "d['carimbos']")"
   checar "cartoesCompletos = 1" "1" "$(campo "d['cartoesCompletos']")"
-  checar "banco confirma cartoes_completos = 1" "1" \
-    "$(sql "SELECT cartoes_completos FROM cliente WHERE email='$EMAIL'")"
+  checar "banco confirma $COL_CARTOES = 1" "1" \
+    "$(sql "SELECT $COL_CARTOES FROM cliente WHERE email='$EMAIL'")"
 else
   echo "  (pulado: precisa do banco para preparar o cliente com 9 carimbos)"
 fi
