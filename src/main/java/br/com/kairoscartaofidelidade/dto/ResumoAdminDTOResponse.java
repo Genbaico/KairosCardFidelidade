@@ -3,7 +3,7 @@ package br.com.kairoscartaofidelidade.dto;
 import java.util.List;
 
 public record ResumoAdminDTOResponse(
-		Long totalCLientes,
+		Long totalClientes,
 		Long visitasHoje,
 		Long totalVisitas,
 		Long cartoesCompletos,

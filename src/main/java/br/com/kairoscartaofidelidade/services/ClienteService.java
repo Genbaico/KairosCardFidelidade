@@ -72,8 +72,8 @@ public class ClienteService {
 	
 	@Transactional(readOnly = true)
 	public List<VisitaDTOResponse> historico(String email){
-		Cliente cliente = new Cliente();
-		return visitaRepository.findTop20ByClienteOrderByDataDesc(cliente.getId())
+		Cliente cliente = buscarEntidade(email);
+		return visitaRepository.findTop20ByClienteIdOrderByDataDesc(cliente.getId())
 				.stream().map(VisitaDTOResponse::de).toList();
 	}
 	

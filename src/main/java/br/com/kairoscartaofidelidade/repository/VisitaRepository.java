@@ -13,7 +13,7 @@ import br.com.kairoscartaofidelidade.model.Visita;
 @Repository
 public interface VisitaRepository extends JpaRepository<Visita, Long> {
 
-	List<Visita> findTop20ByClienteOrderByDataDesc(UUID cliente);
+	List<Visita> findTop20ByClienteIdOrderByDataDesc(UUID cliente);
 	
 	boolean existsByClienteIdAndDataBetween(UUID cliente, LocalDateTime inicio, LocalDateTime fim);
 	
