@@ -33,5 +33,4 @@ build/
 .vscode/
 
 # Configuração local com credenciais
-src/main/resources/application.properties
 segredos.properties
