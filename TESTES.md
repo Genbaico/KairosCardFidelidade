@@ -23,10 +23,10 @@ Na raiz do projeto:
 chmod +x testes/teste-ponta-a-ponta.sh   # só na primeira vez
 
 # Básico (API + front estático)
-./testes/teste-ponta-a-ponta.sh
+ADMIN_SENHA='senha_do_admin' ./testes/teste-ponta-a-ponta.sh
 
 # Completo (inclui banco, cartão completo e QR expirado — leva ~1 min a mais)
-DB_NAME=nome_do_banco DB_USER=root DB_PASS=sua_senha LENTO=1 ./testes/teste-ponta-a-ponta.sh
+ADMIN_SENHA='senha_do_admin' DB_NAME=nome_do_banco DB_USER=usuario DB_PASS='senha' LENTO=1 ./testes/teste-ponta-a-ponta.sh
 ```
 
 ### O que ele confere

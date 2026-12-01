@@ -7,14 +7,14 @@
 #
 #  Variáveis opcionais:
 #    BASE=http://localhost:8080      endereço da aplicação
-#    ADMIN_EMAIL / ADMIN_SENHA       credenciais do admin inicial
+#    ADMIN_EMAIL / ADMIN_SENHA       credenciais do admin (ADMIN_SENHA é obrigatória)
 #    DB_NAME / DB_USER / DB_PASS     ativam as checagens no MySQL
 #    DB_HOST=localhost
 #    LENTO=1                         inclui o teste de QR expirado (espera 61s)
 #    COL_CARTOES=cartoes_completos   nome da coluna de cartões completos, se for outro
 #
 #  Exemplo completo:
-#    DB_NAME=kairos DB_USER=root DB_PASS=minhasenha LENTO=1 ./testes/teste-ponta-a-ponta.sh
+#    ADMIN_SENHA='senha_do_admin' DB_NAME=kairos DB_USER=usuario DB_PASS='senha' LENTO=1 ./testes/teste-ponta-a-ponta.sh
 #
 #  O script cria um cliente NOVO a cada execução (e-mail e CPF aleatórios),
 #  então pode rodar quantas vezes quiser. As alterações diretas no banco
@@ -25,7 +25,7 @@ set -u
 
 BASE="${BASE:-http://localhost:8080}"
 ADMIN_EMAIL="${ADMIN_EMAIL:-admin@kairos.com}"
-ADMIN_SENHA="${ADMIN_SENHA:-admin123}"
+ADMIN_SENHA="${ADMIN_SENHA:-}"
 DB_HOST="${DB_HOST:-localhost}"
 DB_NAME="${DB_NAME:-}"
 DB_USER="${DB_USER:-}"
@@ -98,6 +98,11 @@ echo "Base: $BASE"
 echo "Cliente de teste: $EMAIL (CPF $CPF)"
 [ "$TEM_BANCO" == "1" ] && echo "Checagens no banco: ATIVADAS ($DB_NAME)" \
                         || echo "Checagens no banco: desativadas (passe DB_NAME e DB_USER para ativar)"
+
+if [ -z "$ADMIN_SENHA" ]; then
+  echo "Informe a senha do admin: ADMIN_SENHA='...' ./testes/teste-ponta-a-ponta.sh"
+  exit 1
+fi
 
 # Para logo se a aplicação nem está no ar
 if [ "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/login.html")" == "000" ]; then

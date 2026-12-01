@@ -1,0 +1,4 @@
+spring.datasource.username=Seu_usuario_banco
+spring.datasource.password=Sua_senha_do_banco
+kairos.admin.email=admin@kairos.com
+kairos.admin.senha=Sua_senha_do_admin

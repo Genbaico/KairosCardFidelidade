@@ -115,21 +115,25 @@ Pontos e nível **não são guardados**: são calculados a partir de `carimbos` 
 CREATE DATABASE nome_do_banco;
 ```
 
-### 2. Configurar `src/main/resources/application.properties`
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/nome_do_banco
-spring.datasource.username=seu_usuario
-spring.datasource.password=sua_senha
-spring.jpa.hibernate.ddl-auto=update
+### 2. Configurar
 
-server.error.include-message=always
-server.error.include-binding-errors=always
-server.error.include-stacktrace=never
+As senhas **não ficam no código**. O `application.properties` (versionado) tem só as configurações gerais e importa um arquivo `segredos.properties`, que fica na raiz do projeto e **não vai para o Git** (está no `.gitignore`).
 
-# Opcional: credenciais do admin criado na primeira execução
-kairos.admin.email=admin@kairos.com
-kairos.admin.senha=admin123
+Copie o modelo e preencha com os seus dados:
+```bash
+cp segredos.properties.example segredos.properties
 ```
+
+`segredos.properties`:
+```properties
+spring.datasource.username=seu_usuario
+spring.datasource.password=sua_senha_do_banco
+kairos.admin.email=admin@kairos.com
+kairos.admin.senha=uma_senha_forte
+```
+
+Sem esse arquivo a aplicação não sobe: as credenciais do banco e do admin são obrigatórias.
+
 As tabelas são criadas automaticamente pelo Hibernate na primeira execução.
 
 ### 3. Rodar
@@ -141,12 +145,8 @@ As tabelas são criadas automaticamente pelo Hibernate na primeira execução.
 - Cadastro: http://localhost:8080/cadastro.html
 - Login: http://localhost:8080/login.html
 
-### Admin inicial
-Na primeira execução, se não existir nenhum admin, é criado automaticamente:
-- E-mail: `admin@kairos.com`
-- Senha: `admin123`
-
-Troque esses valores no `application.properties` fora do ambiente de testes.
+### Admin
+Ao subir, a aplicação garante que existe um admin com o e-mail e a senha definidos em `segredos.properties`. Para trocar a senha do admin, basta alterar `kairos.admin.senha` e reiniciar: o hash no banco é atualizado automaticamente.
 
 ### Usando a câmera
 Os navegadores só liberam a câmera em **https** ou **localhost**. Por isso a tela do caixa deve ser aberta no computador que roda a aplicação (`http://localhost:8080`). O cliente pode usar o celular na mesma rede, acessando `http://IP-DO-COMPUTADOR:8080` — ele só exibe o QR, sem precisar de câmera.
@@ -186,10 +186,10 @@ Veja o roteiro completo em [`TESTES.md`](TESTES.md).
 
 Teste automático (API + banco + arquivos do front), com a aplicação rodando:
 ```bash
-./testes/teste-ponta-a-ponta.sh
+ADMIN_SENHA='senha_do_admin' ./testes/teste-ponta-a-ponta.sh
 
 # completo, com checagens no banco e QR expirado
-DB_NAME=nome_do_banco DB_USER=seu_usuario DB_PASS=sua_senha LENTO=1 ./testes/teste-ponta-a-ponta.sh
+ADMIN_SENHA='senha_do_admin' DB_NAME=nome_do_banco DB_USER=usuario DB_PASS='senha' LENTO=1 ./testes/teste-ponta-a-ponta.sh
 ```
 
 ---
@@ -205,6 +205,7 @@ DB_NAME=nome_do_banco DB_USER=seu_usuario DB_PASS=sua_senha LENTO=1 ./testes/tes
 ---
 
 ## Autores
+
 | Nome | GitHub |
 |---|---|
 | Henrique Radi | [@Genbaico](https://github.com/Genbaico) | 
